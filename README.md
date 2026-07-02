@@ -3,11 +3,17 @@
 [![PyPI version](https://badge.fury.io/py/memorg.svg)](https://badge.fury.io/py/memorg)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests](https://github.com/skelf-research/memorg/actions/workflows/publish.yml/badge.svg)](https://github.com/skelf-research/memorg/actions)
+[![Tests](https://github.com/neul-labs/memorg/actions/workflows/publish.yml/badge.svg)](https://github.com/neul-labs/memorg/actions)
 
 **Give your LLM a memory that actually works.**
 
 Memorg is an external memory layer for LLMs. It stores, organizes, and retrieves context so your AI can have longer, smarter conversations without forgetting what happened 5 minutes ago.
+
+```bash
+pip install memorg
+```
+
+**Links:** [Website](https://memorg.neullabs.com) · [Documentation](https://docs.neullabs.com/memorg) · [GitHub](https://github.com/neul-labs/memorg)
 
 ## The Problem
 
@@ -179,17 +185,17 @@ export MEMORG_LOG_LEVEL="INFO"
 
 ## Documentation
 
-Full docs: [skelf-research.github.io/memorg](https://skelf-research.github.io/memorg/)
+Full docs: [docs.neullabs.com/memorg](https://docs.neullabs.com/memorg)
 
-- [Installation](https://skelf-research.github.io/memorg/getting-started/installation/)
-- [Quick Start](https://skelf-research.github.io/memorg/getting-started/quickstart/)
-- [Library Guide](https://skelf-research.github.io/memorg/guides/library-usage/)
-- [Architecture](https://skelf-research.github.io/memorg/architecture/overview/)
+- [Installation](https://docs.neullabs.com/memorg/getting-started/installation/)
+- [Quick Start](https://docs.neullabs.com/memorg/getting-started/quickstart/)
+- [Library Guide](https://docs.neullabs.com/memorg/guides/library-usage/)
+- [Architecture](https://docs.neullabs.com/memorg/architecture/overview/)
 
 ## Development
 
 ```bash
-git clone https://github.com/skelf-research/memorg.git
+git clone https://github.com/neul-labs/memorg.git
 cd memorg
 poetry install
 poetry run pytest
@@ -202,3 +208,15 @@ PRs welcome. Please open an issue first for major changes.
 ## License
 
 MIT
+
+## Part of the Neul Labs toolchain
+
+Part of the [Neul Labs](https://www.neullabs.com) agent-infrastructure toolchain:
+
+| Project | Description |
+| --- | --- |
+| [agentvfs](https://agentvfs.neullabs.com) | Workspace runtime and execution boundary for AI agents. |
+| [ormai](https://ormai.neullabs.com) | Give your AI agents database access without the risk — safe text-to-SQL. |
+| [mcp-pay](https://mcp-pay.neullabs.com) | Payment awareness layer for MCP (Model Context Protocol). |
+| [closegate](https://closegate.neullabs.com) | The policy chokepoint for finance AI agents. |
+| [regulus](https://regulus.neullabs.com) | The EU & UK compliance plane for Google ADK. |
