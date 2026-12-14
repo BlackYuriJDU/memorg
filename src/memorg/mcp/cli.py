@@ -8,13 +8,10 @@ import asyncio
 import logging
 from dotenv import load_dotenv
 
-# Load environment variables
-load_dotenv()
-
 from memorg.mcp.server import MemorgMCP
 
 def main():
-    \"\"\"Main entry point for the Memorg MCP server CLI.\"\"\"
+    """Main entry point for the Memorg MCP server CLI."""
     parser = argparse.ArgumentParser(description="Memorg MCP Server")
     parser.add_argument(
         "--host",
@@ -40,6 +37,9 @@ def main():
     )
     
     args = parser.parse_args()
+
+    # Load environment variables
+    load_dotenv()
     
     # Configure logging
     logging.basicConfig(
