@@ -17,7 +17,6 @@ from memorg.storage.sqlite_storage import SQLiteStorageAdapter
 from memorg.vector_store.usearch_vector_store import USearchVectorStore
 
 from dotenv import load_dotenv
-load_dotenv()
 
 logger = logging.getLogger(__name__)
 
@@ -324,6 +323,17 @@ class MemorgCLI:
         self.console.print(Panel.fit(help_text, title="Help"))
 
 async def main():
+    # Application setup lives here, not at import time, so that importing
+    # memorg never changes the host's logging or environment.
+    load_dotenv()
+    logging.basicConfig(
+        level=logging.INFO,
+        format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+        handlers=[
+            logging.FileHandler('memorg.log'),
+            logging.StreamHandler()
+        ]
+    )
     api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
         print("Please set OPENAI_API_KEY environment variable")

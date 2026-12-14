@@ -14,14 +14,6 @@ from ..main import MemorgSystem
 from ..storage.sqlite_storage import SQLiteStorageAdapter
 from ..vector_store.usearch_vector_store import USearchVectorStore
 
-# Load environment variables
-load_dotenv()
-
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
 logger = logging.getLogger(__name__)
 
 class MemorgMCP:
@@ -186,9 +178,27 @@ class MemorgMCP:
         logger.info(f"Starting Memorg MCP server on {host}:{port}")
         self.mcp.run(host=host, port=port)
 
-# Create a default instance
-memorg_mcp = MemorgMCP()
+_default_instance: Optional[MemorgMCP] = None
+
+
+def __getattr__(name: str) -> Any:
+    """Create the default ``memorg_mcp`` instance on first access.
+
+    Building a FastMCP server configures the root logger, so the default
+    instance is not created at import time.
+    """
+    global _default_instance
+    if name == "memorg_mcp":
+        if _default_instance is None:
+            _default_instance = MemorgMCP()
+        return _default_instance
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 if __name__ == "__main__":
     # Run the server when executed directly
-    memorg_mcp.run()
+    load_dotenv()
+    logging.basicConfig(
+        level=logging.INFO,
+        format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    )
+    MemorgMCP().run()

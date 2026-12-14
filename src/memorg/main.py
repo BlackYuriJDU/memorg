@@ -29,15 +29,6 @@ from memorg.memory.core import MemoryType, MemoryScope
 from memorg.memory.store import HierarchicalMemoryStore
 from memorg.memory.manager import GenericMemoryManager
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    handlers=[
-        logging.FileHandler('memorg.log'),
-        logging.StreamHandler()
-    ]
-)
 
 logger = logging.getLogger(__name__)
 
@@ -455,4 +446,12 @@ async def main():
 
 # Entry point for the application
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO,
+        format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+        handlers=[
+            logging.FileHandler('memorg.log'),
+            logging.StreamHandler()
+        ]
+    )
     asyncio.run(main())
